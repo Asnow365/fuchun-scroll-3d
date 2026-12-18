@@ -4,7 +4,7 @@ export PYTHONDONTWRITEBYTECODE := 1
 export OPENBLAS_NUM_THREADS := 1
 export CITY_LIB := $(CURDIR)/paint.so
 export SHADE_LIB := $(CURDIR)/paint.so
-.PHONY: all scene model gallery tour loop film scroll check blender verify
+.PHONY: media-check all scene model gallery tour loop film scroll check blender verify
 all: model gallery scroll loop tour film check
 
 data/projected: src/prepare.sh src/inputs.sha256
@@ -68,3 +68,6 @@ blender: model
 
 verify:
 	sha256sum --check --quiet SHA256SUMS
+
+media-check:
+	python3 src/media_check.py
